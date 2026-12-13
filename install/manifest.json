@@ -36,6 +36,6 @@
     { "name": "Whisper for the music check", "env": "music", "hf": "Systran/faster-whisper-medium", "size": "1.4 GB" },
     { "name": "Hebrew Whisper for the voice check", "env": "asr", "hf": "ivrit-ai/whisper-large-v3-turbo-ct2", "size": "1.5 GB" },
     { "name": "Phonikud (niqqud)", "env": "nikud", "hf": "Phonikud/phonikud-onnx", "files": ["phonikud-1.0.int8.onnx"] },
-    { "name": "FLUX.2 klein 4B, for a local avatar picture", "group": "avatar-local", "env": "inpaint", "hf": "black-forest-labs/FLUX.2-klein-4B", "size": "22 GB" }
+    { "name": "FLUX.2 klein 4B, for a local avatar picture", "group": "avatar-local", "env": "inpaint", "hf": "black-forest-labs/FLUX.2-klein-4B", "size": "15 GB of the repo is used" }
   ]
 }

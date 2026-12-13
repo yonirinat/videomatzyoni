@@ -9,12 +9,14 @@ The user chooses the provider. Ask; never pick for them:
   gemini  Google's image model with the user's OWN key (GEMINI_API_KEY or GOOGLE_API_KEY).
           The photo is uploaded to Google. Output carries Google's SynthID watermark.
   local   FLUX.2 [klein] 4B (Apache-2.0) on the user's GPU. Nothing leaves the machine.
-          The first run downloads the model (about 22 GB) into the Hugging Face cache; it needs about 13 GB of VRAM.
+          The first run downloads the model (about 15 GB) into the Hugging Face cache; it needs about 13 GB of VRAM.
 
 Each take is written next to --out as <name>-1.jpg, <name>-2.jpg ... Look at them, let the user pick one, then
 frame it for the film (or pass --stage to do that for take 1 with the default crop):
 
   envs/matte/Scripts/python.exe -I tools/avatar_base.py inputs/caricature-1.jpg --out avatar/avatar_base.png
+
+--stage never replaces an existing avatar/avatar_base.png: it writes a new file beside it.
 
 Only a photo of the user themself, or of someone who agreed to it.
 """
@@ -32,13 +34,15 @@ MATTE_PY = Path(os.environ.get("MATTE_PY", ROOT / "envs" / "matte" / "Scripts" /
 LOCAL_MODEL = "black-forest-labs/FLUX.2-klein-4B"
 
 # The avatar is animated from this one picture, so it has to be a clean, front-facing bust with the mouth closed.
+# Measured on the first test (2026-12-14): naming an accessory in the prompt, even as "keep any glasses", made the local
+# model add glasses that were not in the photo, and "simple top" replaced the shirt. So the prompt names no accessory.
 PROMPT = (
     "Redraw the person in this photo as a friendly cartoon caricature in a clean 3D-illustration style. "
-    "Keep them recognisable: the same face shape, hairstyle and hair colour, skin tone, eyebrows, and any glasses or "
-    "facial hair. Slightly larger head, warm natural expression, mouth closed in a light smile, eyes open and looking "
-    "at the camera. Front-facing, head and shoulders, centred, the whole head inside the frame with space above it. "
-    "Simple everyday top. Plain single-colour light grey background, soft even studio light. "
-    "No text, no logo, no watermark, no other people, no hands covering the face."
+    "Keep the person exactly as they are in the photo: the same face shape, hairstyle, hair colour, skin tone, "
+    "eyebrows, facial hair and clothes. Do not add any accessory that is not in the photo, and do not remove one that is. "
+    "Slightly larger head, warm natural expression, mouth closed in a light smile, eyes open and looking at the camera. "
+    "Front-facing, head and shoulders, centred, the whole head inside the frame with space above it. "
+    "Plain single-colour light grey background, soft even studio light. No text, no logo, no watermark, no other people."
 )
 
 
@@ -96,7 +100,7 @@ def make_local(a, prompt, dsts):
         sys.exit(f"Only {free_mb} MB of VRAM is free; another job is holding the GPU. Run one heavy job at a time.")
     src = ImageOps.exif_transpose(Image.open(a.photo)).convert("RGB")
     src.thumbnail((1024, 1024))  # the reference keeps its own aspect ratio; the result is a square bust
-    print(f"loading {a.model or LOCAL_MODEL} (the first run downloads about 22 GB)", file=sys.stderr)
+    print(f"loading {a.model or LOCAL_MODEL} (the first run downloads about 15 GB)", file=sys.stderr)
     pipe = Flux2KleinPipeline.from_pretrained(a.model or LOCAL_MODEL, torch_dtype=torch.bfloat16)
     pipe.enable_model_cpu_offload()
     for i, dst in enumerate(dsts):
@@ -128,12 +132,16 @@ def main():
     prompt = PROMPT + (" " + a.style.strip() if a.style.strip() else "")
     dsts = out_paths(a.out, a.takes)
     (make_gemini if a.provider == "gemini" else make_local)(a, prompt, dsts)
-    print("Look at every take before using one: likeness, closed mouth, clean background.")
+    print("Look at every take beside the photo before using one: likeness, nothing added (glasses, hat), same clothes, "
+          "closed mouth, clean background.")
     if a.stage:
         if not MATTE_PY.exists():
             sys.exit(f"--stage needs the 'matte' environment: {MATTE_PY} was not found.")
         out = ROOT / "avatar" / "avatar_base.png"
         out.parent.mkdir(parents=True, exist_ok=True)
+        if out.exists():  # an avatar is already in use: never replace it from here
+            out = out.with_name(f"avatar_base-{dsts[0].stem}.png")
+            print(f"avatar/avatar_base.png already exists and is left as it is; writing {out.name} instead", file=sys.stderr)
         sys.exit(subprocess.call([str(MATTE_PY), "-I", str(Path(__file__).resolve().parent / "avatar_base.py"),
                                   str(dsts[0]), "--out", str(out)]))
 

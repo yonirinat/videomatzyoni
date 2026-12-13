@@ -107,7 +107,7 @@ npx github:yonirinat/videomatzyoni install
 - Extras: `--with sadtalker`, `--with ditto`, `--with latentsync16`, `--with avatar-local`.
 - The Chatterbox voice model is downloaded the first time a voice is generated.
 
-What has been checked so far, on the author's machine: `doctor`, the dry run, the `skill` and `tools` steps, two of the environments built from their lists and compared package by package, and two model downloads. A full install from nothing has not been run yet.
+What has been checked so far, on the author's machine: `doctor`, the dry run, the `skill` and `tools` steps, two of the environments built from their lists and compared package by package, two model downloads, and both avatar providers. A full install from nothing has not been run yet.
 
 ## Your avatar from a photo
 
@@ -121,11 +121,11 @@ npx github:yonirinat/videomatzyoni avatar my-photo.jpg --provider local
 | Provider | Runs | Cost | Your photo |
 |---|---|---|---|
 | `gemini` | Google's image model, with your own key | Billed to your Google account | Is uploaded to Google |
-| `local` | FLUX.2 [klein] 4B on your GPU, Apache-2.0 | Free. The first run downloads about 22 GB and needs about 13 GB of VRAM | Never leaves your machine |
+| `local` | FLUX.2 [klein] 4B on your GPU, Apache-2.0 | Free. The first run downloads about 15 GB and needs about 13 GB of VRAM | Never leaves your machine |
 
 Each run writes a few takes into `inputs/`. Look at them, pick one, and frame it for the film with `tools/avatar_base.py` (or add `--stage`). Use only your own photo, or one whose owner agreed.
 
-This tool is new: its two providers have not been run end to end yet.
+Both providers were run once on the author's machine. Compare every take with the photo before you use it: a model can add or change details, such as glasses or the shirt.
 
 ## Rules the skill keeps
 
