@@ -1,0 +1,41 @@
+{
+  "note": "What the installer builds. Versions, commits and package lists come from install/facts.json and install/envs/*.txt, which were read from the author's working engine. Groups other than core are added with --with <group>.",
+  "envs": {
+    "asr": { "group": "core" },
+    "avatar-joyvasa": { "group": "core" },
+    "capture": { "group": "core" },
+    "inpaint": { "group": "core" },
+    "latentsync": { "group": "core" },
+    "matte": { "group": "core" },
+    "music": { "group": "core" },
+    "nikud": { "group": "core" },
+    "syncnet": { "group": "core" },
+    "tts": { "group": "core" },
+    "web": { "group": "core", "post": [["-I", "-m", "playwright", "install", "chromium"]] },
+    "avatar-sadtalker": { "group": "sadtalker" },
+    "ditto": { "group": "ditto" }
+  },
+  "upstreams": {
+    "JoyVASA": { "group": "core" },
+    "LatentSync": { "group": "core" },
+    "syncnet_python": { "group": "core" },
+    "ACE-Step-1.5": { "group": "core" },
+    "SadTalker": { "group": "sadtalker" },
+    "ditto-talkinghead": { "group": "ditto" }
+  },
+  "models": [
+    { "name": "JoyVASA, LivePortrait and HuBERT weights", "env": "avatar-joyvasa", "tool": "avatar_joyvasa.py", "args": ["--setup"], "size": "about 1.4 GB" },
+    { "name": "LatentSync 1.5", "env": "latentsync", "hf": "ByteDance/LatentSync-1.5", "files": ["config.json", "latentsync_unet.pt", "whisper/tiny.pt"], "dir": "avatar/tools/LatentSync/checkpoints/v15", "size": "4.9 GB" },
+    { "name": "VAE for LatentSync", "env": "latentsync", "hf": "stabilityai/sd-vae-ft-mse", "files": ["config.json", "diffusion_pytorch_model.safetensors"], "dir": "avatar/tools/LatentSync/checkpoints/sd-vae-ft-mse", "size": "0.3 GB" },
+    { "name": "LatentSync 1.6", "group": "latentsync16", "env": "latentsync", "hf": "ByteDance/LatentSync-1.6", "files": ["config.json", "latentsync_unet.pt", "whisper/tiny.pt"], "dir": "avatar/tools/LatentSync/checkpoints/v16", "size": "4.9 GB" },
+    { "name": "SyncNet and its face detector", "env": "syncnet", "size": "0.14 GB", "urls": [
+      ["http://www.robots.ox.ac.uk/~vgg/software/lipsync/data/syncnet_v2.model", "avatar/tools/syncnet_python/data/syncnet_v2.model"],
+      ["https://www.robots.ox.ac.uk/~vgg/software/lipsync/data/sfd_face.pth", "avatar/tools/syncnet_python/detectors/s3fd/weights/sfd_face.pth"]
+    ] },
+    { "name": "ACE-Step 1.5 (music)", "env": "music", "hf": "ACE-Step/Ace-Step1.5", "dir": "audio/tools/ACE-Step-1.5/checkpoints", "check": "acestep-v15-turbo/model.safetensors", "size": "9.4 GB" },
+    { "name": "Whisper for the music check", "env": "music", "hf": "Systran/faster-whisper-medium", "size": "1.4 GB" },
+    { "name": "Hebrew Whisper for the voice check", "env": "asr", "hf": "ivrit-ai/whisper-large-v3-turbo-ct2", "size": "1.5 GB" },
+    { "name": "Phonikud (niqqud)", "env": "nikud", "hf": "Phonikud/phonikud-onnx", "files": ["phonikud-1.0.int8.onnx"] },
+    { "name": "FLUX.2 klein 4B, for a local avatar picture", "group": "avatar-local", "env": "inpaint", "hf": "black-forest-labs/FLUX.2-klein-4B", "size": "22 GB" }
+  ]
+}

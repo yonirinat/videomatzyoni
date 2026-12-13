@@ -1,0 +1,122 @@
+[
+ {
+  "path": "avatar/tools/ditto-talkinghead/checkpoints/ditto_pytorch/aux_models/hubert_streaming_fix_kv.onnx",
+  "mb": 1393.1
+ },
+ {
+  "path": "avatar/tools/ditto-talkinghead/checkpoints/ditto_pytorch/aux_models/landmark203.onnx",
+  "mb": 109.4
+ },
+ {
+  "path": "avatar/tools/ditto-talkinghead/checkpoints/ditto_pytorch/models/decoder.pth",
+  "mb": 211.5
+ },
+ {
+  "path": "avatar/tools/ditto-talkinghead/checkpoints/ditto_pytorch/models/lmdm_v0.4_hubert.pth",
+  "mb": 182.4
+ },
+ {
+  "path": "avatar/tools/ditto-talkinghead/checkpoints/ditto_pytorch/models/motion_extractor.pth",
+  "mb": 107.3
+ },
+ {
+  "path": "avatar/tools/ditto-talkinghead/checkpoints/ditto_pytorch/models/warp_network.pth",
+  "mb": 173.7
+ },
+ {
+  "path": "avatar/tools/JoyVASA/pretrained_weights/chinese-hubert-base/pytorch_model.bin",
+  "mb": 360.1
+ },
+ {
+  "path": "avatar/tools/JoyVASA/pretrained_weights/JoyVASA/motion_generator/motion_generator_hubert_chinese.pt",
+  "mb": 394.9
+ },
+ {
+  "path": "avatar/tools/JoyVASA/pretrained_weights/liveportrait/landmark.onnx",
+  "mb": 109.4
+ },
+ {
+  "path": "avatar/tools/JoyVASA/pretrained_weights/liveportrait/base_models/motion_extractor.pth",
+  "mb": 107.3
+ },
+ {
+  "path": "avatar/tools/JoyVASA/pretrained_weights/liveportrait/base_models/spade_generator.pth",
+  "mb": 211.5
+ },
+ {
+  "path": "avatar/tools/JoyVASA/pretrained_weights/liveportrait/base_models/warping_module.pth",
+  "mb": 173.7
+ },
+ {
+  "path": "avatar/tools/LatentSync/checkpoints/sd-vae-ft-mse/diffusion_pytorch_model.safetensors",
+  "mb": 319.1
+ },
+ {
+  "path": "avatar/tools/LatentSync/checkpoints/v15/latentsync_unet.pt",
+  "mb": 4837.4
+ },
+ {
+  "path": "avatar/tools/LatentSync/checkpoints/v15/whisper/tiny.pt",
+  "mb": 72.1
+ },
+ {
+  "path": "avatar/tools/LatentSync/checkpoints/v16/latentsync_unet.pt",
+  "mb": 4837.2
+ },
+ {
+  "path": "avatar/tools/LatentSync/checkpoints/v16/whisper/tiny.pt",
+  "mb": 72.1
+ },
+ {
+  "path": "avatar/tools/SadTalker/checkpoints/mapping_00109-model.pth.tar",
+  "mb": 148.6
+ },
+ {
+  "path": "avatar/tools/SadTalker/checkpoints/SadTalker_V0.0.2_512.safetensors",
+  "mb": 691.5
+ },
+ {
+  "path": "avatar/tools/SadTalker/gfpgan/weights/alignment_WFLW_4HG.pth",
+  "mb": 184.7
+ },
+ {
+  "path": "avatar/tools/SadTalker/gfpgan/weights/detection_Resnet50_Final.pth",
+  "mb": 104.4
+ },
+ {
+  "path": "avatar/tools/SadTalker/gfpgan/weights/GFPGANv1.4.pth",
+  "mb": 332.5
+ },
+ {
+  "path": "avatar/tools/SadTalker/gfpgan/weights/parsing_parsenet.pth",
+  "mb": 81.4
+ },
+ {
+  "path": "avatar/tools/syncnet_python/data/syncnet_v2.model",
+  "mb": 52.0
+ },
+ {
+  "path": "avatar/tools/syncnet_python/detectors/s3fd/weights/sfd_face.pth",
+  "mb": 85.7
+ },
+ {
+  "path": "audio/tools/ACE-Step-1.5/checkpoints/acestep-5Hz-lm-1.7B/model.safetensors",
+  "mb": 3536.7
+ },
+ {
+  "path": "audio/tools/ACE-Step-1.5/checkpoints/acestep-5Hz-lm-1.7B/tokenizer.json",
+  "mb": 23.2
+ },
+ {
+  "path": "audio/tools/ACE-Step-1.5/checkpoints/acestep-v15-turbo/model.safetensors",
+  "mb": 4566.0
+ },
+ {
+  "path": "audio/tools/ACE-Step-1.5/checkpoints/Qwen3-Embedding-0.6B/model.safetensors",
+  "mb": 1136.4
+ },
+ {
+  "path": "audio/tools/ACE-Step-1.5/checkpoints/vae/diffusion_pytorch_model.safetensors",
+  "mb": 321.8
+ }
+]

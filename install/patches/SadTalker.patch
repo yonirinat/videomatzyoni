@@ -1,0 +1,119 @@
+diff --git a/src/face3d/util/my_awing_arch.py b/src/face3d/util/my_awing_arch.py
+index cd56561..2e3a82a 100644
+--- a/src/face3d/util/my_awing_arch.py
++++ b/src/face3d/util/my_awing_arch.py
+@@ -15,7 +15,7 @@ def calculate_points(heatmaps):
+     indexes = np.argmax(heatline, axis=2)
+ 
+     preds = np.stack((indexes % W, indexes // W), axis=2)
+-    preds = preds.astype(np.float, copy=False)
++    preds = preds.astype(np.float64, copy=False)  # PATCHED: np.float removed in numpy>=1.24
+ 
+     inr = indexes.ravel()
+ 
+diff --git a/src/face3d/util/preprocess.py b/src/face3d/util/preprocess.py
+index b77a3a4..3334104 100644
+--- a/src/face3d/util/preprocess.py
++++ b/src/face3d/util/preprocess.py
+@@ -98,6 +98,6 @@ def align_img(img, lm, lm3D, mask=None, target_size=224., rescale_factor=102.):
+ 
+     # processing the image
+     img_new, lm_new, mask_new = resize_n_crop_img(img, lm, t, s, target_size=target_size, mask=mask)
+-    trans_params = np.array([w0, h0, s, t[0], t[1]])
++    trans_params = np.array([w0, h0, s, t[0][0], t[1][0]])  # PATCHED: t[i] are 1-elem arrays -> inhomogeneous array error in numpy>=1.24
+ 
+     return trans_params, img_new, lm_new, mask_new
+diff --git a/src/facerender/animate.py b/src/facerender/animate.py
+index 781f5a3..5b92811 100644
+--- a/src/facerender/animate.py
++++ b/src/facerender/animate.py
+@@ -187,12 +187,13 @@ class AnimateFromCoeff():
+         predictions_video = predictions_video.reshape((-1,)+predictions_video.shape[2:])
+         predictions_video = predictions_video[:frame_num]
+ 
+-        video = []
++        # PATCHED: convert to uint8 frame by frame (the original built a full float32 list,
++        # ~4.7 GB of RAM for 60 s of 512px video, before converting).
++        result = []
+         for idx in range(predictions_video.shape[0]):
+             image = predictions_video[idx]
+             image = np.transpose(image.data.cpu().numpy(), [1, 2, 0]).astype(np.float32)
+-            video.append(image)
+-        result = img_as_ubyte(video)
++            result.append(img_as_ubyte(image))
+ 
+         ### the generated video is 256x256, so we keep the aspect ratio, 
+         original_size = crop_info[0]
+@@ -202,7 +203,7 @@ class AnimateFromCoeff():
+         video_name = x['video_name']  + '.mp4'
+         path = os.path.join(video_save_dir, 'temp_'+video_name)
+         
+-        imageio.mimsave(path, result,  fps=float(25))
++        imageio.mimsave(path, result,  fps=float(25), quality=9)  # PATCHED: quality 9 (x264 crf 5) instead of default 5 (crf 25) for the intermediate
+ 
+         av_path = os.path.join(video_save_dir, video_name)
+         return_path = av_path 
+@@ -241,10 +242,10 @@ class AnimateFromCoeff():
+ 
+             try:
+                 enhanced_images_gen_with_len = enhancer_generator_with_len(full_video_path, method=enhancer, bg_upsampler=background_enhancer)
+-                imageio.mimsave(enhanced_path, enhanced_images_gen_with_len, fps=float(25))
++                imageio.mimsave(enhanced_path, enhanced_images_gen_with_len, fps=float(25), quality=8)  # PATCHED: quality 8 (crf 10)
+             except:
+                 enhanced_images_gen_with_len = enhancer_list(full_video_path, method=enhancer, bg_upsampler=background_enhancer)
+-                imageio.mimsave(enhanced_path, enhanced_images_gen_with_len, fps=float(25))
++                imageio.mimsave(enhanced_path, enhanced_images_gen_with_len, fps=float(25), quality=8)  # PATCHED: quality 8 (crf 10)
+             
+             save_video_with_watermark(enhanced_path, new_audio_path, av_path_enhancer, watermark= False)
+             print(f'The generated video is named {video_save_dir}/{video_name_enhancer}')
+diff --git a/src/facerender/modules/make_animation.py b/src/facerender/modules/make_animation.py
+index 3360c53..fb982bc 100644
+--- a/src/facerender/modules/make_animation.py
++++ b/src/facerender/modules/make_animation.py
+@@ -134,7 +134,7 @@ def make_animation(source_image, source_semantics, target_semantics,
+             kp_driving_new = keypoint_transformation(kp_canonical_new, he_driving, wo_exp=True)
+             out = generator(source_image_new, kp_source=kp_source_new, kp_driving=kp_driving_new)
+             '''
+-            predictions.append(out['prediction'])
++            predictions.append(out['prediction'].cpu())  # PATCHED: keep finished frames in RAM, not VRAM (long audio)
+         predictions_ts = torch.stack(predictions, dim=1)
+     return predictions_ts
+ 
+diff --git a/src/utils/croper.py b/src/utils/croper.py
+index 3d9a0ac..e193659 100644
+--- a/src/utils/croper.py
++++ b/src/utils/croper.py
+@@ -79,7 +79,7 @@ class Preprocesser:
+         shrink = int(np.floor(qsize / output_size * 0.5))
+         if shrink > 1:
+             rsize = (int(np.rint(float(img.size[0]) / shrink)), int(np.rint(float(img.size[1]) / shrink)))
+-            img = img.resize(rsize, Image.ANTIALIAS)
++            img = img.resize(rsize, Image.LANCZOS)  # PATCHED: Image.ANTIALIAS removed in Pillow>=10
+             quad /= shrink
+             qsize /= shrink
+         else:
+diff --git a/src/utils/paste_pic.py b/src/utils/paste_pic.py
+index f9989e2..110940d 100644
+--- a/src/utils/paste_pic.py
++++ b/src/utils/paste_pic.py
+@@ -54,7 +54,19 @@ def paste_pic(video_path, pic_path, crop_info, new_audio_path, full_video_path,
+             oy1, oy2, ox1, ox2 = cly+ly, cly+ry, clx+lx, clx+rx
+ 
+     tmp_path = str(uuid.uuid4())+'.mp4'
+-    out_tmp = cv2.VideoWriter(tmp_path, cv2.VideoWriter_fourcc(*'MP4V'), fps, (frame_w, frame_h))
++    # PATCHED: cv2 'MP4V' is MPEG-4 Part 2 at OpenCV's low default bitrate (static-body PSNR vs. the
++    # source image 44.6 dB); write near-lossless H.264 through imageio-ffmpeg instead (52.6 dB end to end).
++    import imageio
++
++    class _RGBWriter:
++        def __init__(self, p, fps):
++            self.w = imageio.get_writer(p, fps=fps, codec='libx264', quality=9, macro_block_size=2)
++        def write(self, bgr):
++            self.w.append_data(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
++        def release(self):
++            self.w.close()
++
++    out_tmp = _RGBWriter(tmp_path, fps)
+     for crop_frame in tqdm(crop_frames, 'seamlessClone:'):
+         p = cv2.resize(crop_frame.astype(np.uint8), (ox2-ox1, oy2 - oy1)) 
+ 

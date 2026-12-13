@@ -8,7 +8,7 @@
 
 </div>
 
-> **Status:** an as-is release of the author's working setup. The skill and the tools are here. The models, the Python environments and the example productions are not. Read "What is not in this repo" before you start.
+> **Status:** an as-is release of the author's working setup. The skill, the tools and an installer are here. The installer downloads the models and builds the Python environments on your machine. It has been run in parts on the author's machine and **not yet from start to finish on a clean machine**, so expect rough edges. Read "What is not in this repo" before you start.
 
 ## What it does
 
@@ -39,20 +39,22 @@ The skill measures instead of guessing: loudness, word error rate of every voice
 | `engine/tools/` | The tools the skill runs: project setup, mobile screenshots, niqqud check, voice takes, avatar, lip sync, music, compose, QA |
 | `engine/tools/d2v/` | The document-to-video engine the composite builds on |
 | `engine/tools/d2v_assets/` | Fonts, icons, the scene kit, scene templates and sound effects |
+| `cli/` | The `videomatzyoni` command: `doctor`, `install`, `avatar` |
+| `install/` | What the installer builds: the package list of every environment, the pinned commit of every upstream project, the model list and two small patches |
 
 ## What is not in this repo
 
-- **Models and the upstream repositories.** About 25 GB on the author's machine.
-- **Python environments.** About 53 GB on the author's machine, one environment per tool family (`envs/tts`, `envs/latentsync`, `envs/music` and others). The tools expect them under `engine/envs/<name>/Scripts/python.exe`.
-- **A voice reference and an avatar image.** Bring your own: 10–15 seconds of clean speech, and your own avatar picture.
+- **Models and the upstream repositories.** About 25 GB on the author's machine. The installer downloads them from their own sources.
+- **Python environments.** About 53 GB on the author's machine, one environment per tool family (`envs/tts`, `envs/latentsync`, `envs/music` and others). The installer builds them.
+- **A voice reference and an avatar picture.** Bring your own: 10–15 seconds of clean speech. The avatar picture can be made from your photo, see below.
 - **The reference productions.** The skill text points to `work/ref_avatar`, `work/ref_full` and `work/ref_gen` as examples to copy from. They hold private material and are not published. Without them `new_project.py` still creates a project, but with an empty `scenes/_examples/`.
-- **An installer.** Setting up each upstream project follows that project's own instructions.
 
 ## Requirements
 
 - Windows with PowerShell.
 - An NVIDIA GPU. The author runs it on 16 GB of VRAM, one heavy job at a time.
-- About 2 GB of free disk per video, on top of the models and environments.
+- About 90 GB of free disk for a full install, and about 2 GB per video.
+- Node 18.15 or newer, git, ffmpeg and [uv](https://docs.astral.sh/uv/) on the PATH. uv brings the right Python for every environment.
 - Claude Code for the skill, and Claude in Chrome for pages that need your own login.
 
 ## Built on
@@ -80,11 +82,50 @@ Some optional steps call Google's Gemini API: generated images (`d2v genimage`),
 
 No key is stored in this repo. The voice, the avatar, the music and the captions run locally and need no key.
 
-## Install the skill
+## Install
 
-1. Copy `skill/doc-to-video-comp` into `~/.claude/skills/`.
-2. Put `engine/` where the engine should live.
-3. In `SKILL.md`, replace `C:\path\to\engine` with that path.
+Run it straight from GitHub with npx. Start with the check; it changes nothing:
+
+```
+npx github:yonirinat/videomatzyoni doctor
+npx github:yonirinat/videomatzyoni install --dry-run
+npx github:yonirinat/videomatzyoni install
+```
+
+`install` runs five steps, and each can be run alone with `--only`:
+
+| Step | What it does |
+|---|---|
+| `skill` | Copies the skill into `~/.claude/skills/doc-to-video-comp` and writes your engine path into it |
+| `tools` | Copies the tools into the engine folder (default `~/videomatzyoni-engine`, or `--engine <dir>`) |
+| `upstreams` | Clones JoyVASA, LatentSync, syncnet_python and ACE-Step 1.5 at the commits the author runs, and applies one small patch |
+| `envs` | Builds eleven Python environments from the recorded package lists |
+| `models` | Downloads the model weights, about 20 GB |
+
+- It never replaces an existing skill or tools folder unless you add `--force`.
+- A step that already finished is skipped, so after a failure you run the same command again.
+- Extras: `--with sadtalker`, `--with ditto`, `--with latentsync16`, `--with avatar-local`.
+- The Chatterbox voice model is downloaded the first time a voice is generated.
+
+What has been checked so far, on the author's machine: `doctor`, the dry run, the `skill` and `tools` steps, two of the environments built from their lists and compared package by package, and two model downloads. A full install from nothing has not been run yet.
+
+## Your avatar from a photo
+
+The avatar in the bottom half is a cartoon picture of you. Make it from one photo, and choose where the picture is made:
+
+```
+npx github:yonirinat/videomatzyoni avatar my-photo.jpg --provider gemini
+npx github:yonirinat/videomatzyoni avatar my-photo.jpg --provider local
+```
+
+| Provider | Runs | Cost | Your photo |
+|---|---|---|---|
+| `gemini` | Google's image model, with your own key | Billed to your Google account | Is uploaded to Google |
+| `local` | FLUX.2 [klein] 4B on your GPU, Apache-2.0 | Free. The first run downloads about 22 GB and needs about 13 GB of VRAM | Never leaves your machine |
+
+Each run writes a few takes into `inputs/`. Look at them, pick one, and frame it for the film with `tools/avatar_base.py` (or add `--stage`). Use only your own photo, or one whose owner agreed.
+
+This tool is new: its two providers have not been run end to end yet.
 
 ## Rules the skill keeps
 

@@ -1,0 +1,6 @@
+# python 3.12.10
+cffi==2.1.1
+numpy==2.5.5
+pip==25.0.1
+pycparser==3.12
+SoundCard==0.4.6

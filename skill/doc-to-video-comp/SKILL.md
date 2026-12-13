@@ -112,6 +112,7 @@ python -I tools/run.py checkref work/ref_avatar      # the shared voice referenc
 - Check the GPU memory, free disk space and the voice reference.
 - A new video needs about 2 GB of disk.
 - If `checkref` says FAIL, ask the user for a better recording: 10–15 s of clean speech in a quiet room.
+- **No avatar picture yet?** `python -I tools/avatar_make.py <photo> --provider gemini|local` makes one from the user's own photo. Ask the user which provider, and never pick for them: `gemini` uploads the photo to Google and uses the user's own key; `local` is free and stays on the machine (FLUX.2 klein 4B, a 22 GB download on the first run). Show the user every take and let them choose one, then frame it with `tools/avatar_base.py`.
 
 ### 1. Intake: what the video shows
 

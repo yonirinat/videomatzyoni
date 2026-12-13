@@ -1,0 +1,12 @@
+{
+  "name": "videomatzyoni",
+  "version": "0.1.0",
+  "description": "Hebrew vertical reels from a document or a site, with a talking avatar, on free local tools. A Claude Code skill and its installer.",
+  "type": "module",
+  "bin": { "videomatzyoni": "cli/videomatzyoni.mjs" },
+  "files": ["cli", "install", "skill", "engine", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test cli/videomatzyoni.test.mjs" },
+  "engines": { "node": ">=18.15" },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/yonirinat/videomatzyoni.git" }
+}

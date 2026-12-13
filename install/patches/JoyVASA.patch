@@ -1,0 +1,14 @@
+diff --git a/src/utils/helper.py b/src/utils/helper.py
+index 1b756b4..6367b65 100644
+--- a/src/utils/helper.py
++++ b/src/utils/helper.py
+@@ -158,7 +158,8 @@ def load_model(ckpt_path, model_config, device, model_type):
+     elif model_type == 'motion_extractor':
+         model = MotionExtractor(**model_params).to(device)
+     elif model_type == 'motion_generator':
+-        model_data = torch.load(ckpt_path, map_location=device)
++        # PATCH(avatar-joyvasa): torch>=2.6 defaults to weights_only=True, but this checkpoint pickles an argparse.Namespace
++        model_data = torch.load(ckpt_path, map_location=device, weights_only=False)
+         model_args = NullableArgs(model_data['args'])
+         model = DitTalkingHead(motion_feat_dim=model_args.motion_feat_dim, 
+                                n_motions=model_args.n_motions, 

@@ -1,0 +1,287 @@
+{
+    "envs":  {
+                 "asr":  {
+                             "python":  "3.11.18",
+                             "packages":  27,
+                             "created_by":  "uv 0.13.7",
+                             "key":  {
+                                         "ctranslate2":  "4.9.2",
+                                         "faster-whisper":  "1.2.1",
+                                         "huggingface-hub":  "2.7.0",
+                                         "numpy":  "2.4.6",
+                                         "onnxruntime":  "1.32.0"
+                                     },
+                             "local_refs":  [
+
+                                            ]
+                         },
+                 "avatar-joyvasa":  {
+                                        "python":  "3.11.18",
+                                        "packages":  74,
+                                        "created_by":  "uv 0.13.7",
+                                        "key":  {
+                                                    "fonttools":  "4.69.1",
+                                                    "huggingface-hub":  "0.36.2",
+                                                    "numpy":  "1.26.4",
+                                                    "onnxruntime":  "1.32.0",
+                                                    "pillow":  "13.0.0",
+                                                    "torch":  "2.7.1+cu128",
+                                                    "torchaudio":  "2.7.1+cu128",
+                                                    "torchvision":  "0.22.1+cu128",
+                                                    "transformers":  "4.39.2"
+                                                },
+                                        "local_refs":  [
+
+                                                       ]
+                                    },
+                 "avatar-sadtalker":  {
+                                          "python":  "3.11.18",
+                                          "packages":  68,
+                                          "created_by":  "uv 0.13.7",
+                                          "key":  {
+                                                      "fonttools":  "4.69.1",
+                                                      "numpy":  "1.26.4",
+                                                      "pillow":  "13.0.0",
+                                                      "torch":  "2.7.1+cu128",
+                                                      "torchvision":  "0.22.1+cu128"
+                                                  },
+                                          "local_refs":  [
+
+                                                         ]
+                                      },
+                 "capture":  {
+                                 "python":  "3.12.10",
+                                 "packages":  5,
+                                 "created_by":  "venv",
+                                 "key":  {
+                                             "numpy":  "2.5.5"
+                                         },
+                                 "local_refs":  [
+
+                                                ]
+                             },
+                 "ditto":  {
+                               "python":  "3.10.22",
+                               "packages":  84,
+                               "created_by":  "uv 0.13.7",
+                               "key":  {
+                                           "fonttools":  "4.65.0",
+                                           "huggingface-hub":  "2.7.0",
+                                           "numpy":  "1.26.4",
+                                           "onnxruntime":  "1.23.2",
+                                           "pillow":  "12.3.0",
+                                           "torch":  "2.7.1+cu128",
+                                           "torchvision":  "0.22.1+cu128"
+                                       },
+                               "local_refs":  [
+
+                                              ]
+                           },
+                 "inpaint":  {
+                                 "python":  "3.11.18",
+                                 "packages":  56,
+                                 "created_by":  "uv 0.13.7",
+                                 "key":  {
+                                             "diffusers":  "0.43.0",
+                                             "huggingface-hub":  "2.7.0",
+                                             "numpy":  "2.4.6",
+                                             "pillow":  "13.0.0",
+                                             "torch":  "2.7.1+cu128",
+                                             "transformers":  "5.27.1"
+                                         },
+                                 "local_refs":  [
+
+                                                ]
+                             },
+                 "latentsync":  {
+                                    "python":  "3.10.22",
+                                    "packages":  97,
+                                    "created_by":  "uv 0.13.7",
+                                    "key":  {
+                                                "diffusers":  "0.32.2",
+                                                "fonttools":  "4.65.0",
+                                                "huggingface-hub":  "0.30.2",
+                                                "insightface":  "0.7.3",
+                                                "numpy":  "1.26.4",
+                                                "onnxruntime":  "1.23.2",
+                                                "pillow":  "12.3.0",
+                                                "torch":  "2.7.1+cu128",
+                                                "torchaudio":  "2.7.1+cu128",
+                                                "torchvision":  "0.22.1+cu128",
+                                                "transformers":  "4.48.0"
+                                            },
+                                    "local_refs":  [
+
+                                                   ]
+                                },
+                 "matte":  {
+                               "python":  "3.11.18",
+                               "packages":  32,
+                               "created_by":  "uv 0.13.7",
+                               "key":  {
+                                           "fonttools":  "4.69.1",
+                                           "numpy":  "2.4.6",
+                                           "onnxruntime":  "1.32.0",
+                                           "pillow":  "13.0.0"
+                                       },
+                               "local_refs":  [
+
+                                              ]
+                           },
+                 "music":  {
+                               "python":  "3.11.18",
+                               "packages":  136,
+                               "created_by":  "uv 0.13.7",
+                               "key":  {
+                                           "diffusers":  "0.37.1",
+                                           "fonttools":  "4.61.1",
+                                           "gradio":  "6.2.0",
+                                           "huggingface-hub":  "0.36.0",
+                                           "numpy":  "2.3.5",
+                                           "pillow":  "12.1.0",
+                                           "torch":  "2.7.1+cu128",
+                                           "torchaudio":  "2.7.1+cu128",
+                                           "torchvision":  "0.22.1+cu128",
+                                           "transformers":  "4.57.6"
+                                       },
+                               "local_refs":  [
+                                                  "-e file:///<ENGINE>/audio/tools/ACE-Step-1.5",
+                                                  "flash-attn @ https://github.com/sdbds/flash-attention-for-windows/releases/download/2.8.2/flash_attn-2.8.2+cu128torch2.7.1cxx11abiFALSEfullbackward-cp311-cp311-win_amd64.whl",
+                                                  "nano-vllm @ file:///<ENGINE>/audio/tools/ACE-Step-1.5/acestep/third_parts/nano-vllm"
+                                              ]
+                           },
+                 "nikud":  {
+                               "python":  "3.11.18",
+                               "packages":  22,
+                               "created_by":  "uv 0.13.7",
+                               "key":  {
+                                           "huggingface-hub":  "2.7.0",
+                                           "numpy":  "2.4.6",
+                                           "onnxruntime":  "1.32.0",
+                                           "phonikud-onnx":  "1.0.6"
+                                       },
+                               "local_refs":  [
+
+                                              ]
+                           },
+                 "syncnet":  {
+                                 "python":  "3.11.18",
+                                 "packages":  45,
+                                 "created_by":  "uv 0.13.7",
+                                 "key":  {
+                                             "fonttools":  "4.69.1",
+                                             "huggingface-hub":  "2.7.0",
+                                             "numpy":  "1.26.4",
+                                             "pillow":  "13.0.0",
+                                             "torch":  "2.7.1+cu128",
+                                             "torchvision":  "0.22.1+cu128"
+                                         },
+                                 "local_refs":  [
+
+                                                ]
+                             },
+                 "tts":  {
+                             "python":  "3.11.18",
+                             "packages":  92,
+                             "created_by":  "uv 0.13.7",
+                             "key":  {
+                                         "chatterbox-tts":  "0.1.7",
+                                         "diffusers":  "0.29.0",
+                                         "huggingface-hub":  "1.33.0",
+                                         "numpy":  "1.26.4",
+                                         "pillow":  "13.0.0",
+                                         "torch":  "2.7.1+cu128",
+                                         "torchaudio":  "2.7.1+cu128",
+                                         "transformers":  "5.2.0"
+                                     },
+                             "local_refs":  [
+
+                                            ]
+                         },
+                 "web":  {
+                             "python":  "3.11.18",
+                             "packages":  3,
+                             "created_by":  "uv 0.13.7",
+                             "key":  {
+                                         "pillow":  "13.0.0",
+                                         "playwright":  "1.66.0"
+                                     },
+                             "local_refs":  [
+
+                                            ]
+                         }
+             },
+    "upstreams":  {
+                      "JoyVASA":  {
+                                      "path":  "avatar/tools/JoyVASA",
+                                      "url":  "https://github.com/jdh-algo/JoyVASA.git",
+                                      "commit":  "916a90f8de490e8648fee460c1200bd5d9a795af",
+                                      "modified":  [
+                                                       "rc/utils/helper.py"
+                                                   ],
+                                      "untracked":  [
+                                                        "pretrained_weights/"
+                                                    ]
+                                  },
+                      "LatentSync":  {
+                                         "path":  "avatar/tools/LatentSync",
+                                         "url":  "https://github.com/bytedance/LatentSync.git",
+                                         "commit":  "a229c3948406bc2cf6eaf4873e662e70c6a04746",
+                                         "modified":  [
+
+                                                      ],
+                                         "untracked":  [
+
+                                                       ]
+                                     },
+                      "SadTalker":  {
+                                        "path":  "avatar/tools/SadTalker",
+                                        "url":  "https://github.com/OpenTalker/SadTalker.git",
+                                        "commit":  "cd4c0465ae0b54a6f85af57f5c65fec9fe23e7f8",
+                                        "modified":  [
+                                                         "rc/face3d/util/my_awing_arch.py",
+                                                         "src/face3d/util/preprocess.py",
+                                                         "src/facerender/animate.py",
+                                                         "src/facerender/modules/make_animation.py",
+                                                         "src/utils/croper.py",
+                                                         "src/utils/paste_pic.py"
+                                                     ],
+                                        "untracked":  [
+
+                                                      ]
+                                    },
+                      "ditto-talkinghead":  {
+                                                "path":  "avatar/tools/ditto-talkinghead",
+                                                "url":  "https://github.com/antgroup/ditto-talkinghead.git",
+                                                "commit":  "c3e47eee2e626500017a0556b470d6d4182f85e8",
+                                                "modified":  [
+
+                                                             ],
+                                                "untracked":  [
+
+                                                              ]
+                                            },
+                      "syncnet_python":  {
+                                             "path":  "avatar/tools/syncnet_python",
+                                             "url":  "https://github.com/joonson/syncnet_python.git",
+                                             "commit":  "907c0b579c2e2d83f0eae1b2ac9e720cde4e5623",
+                                             "modified":  [
+
+                                                          ],
+                                             "untracked":  [
+
+                                                           ]
+                                         },
+                      "ACE-Step-1.5":  {
+                                           "path":  "audio/tools/ACE-Step-1.5",
+                                           "url":  "https://github.com/ace-step/ACE-Step-1.5.git",
+                                           "commit":  "ca1e85fe9430179831e6bc6be790c332190a3866",
+                                           "modified":  [
+
+                                                        ],
+                                           "untracked":  [
+
+                                                         ]
+                                       }
+                  }
+}
