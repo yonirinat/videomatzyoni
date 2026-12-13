@@ -1,0 +1,20 @@
+<!-- PAGE: show the source document itself (a rendered page from source/pages/), then push in
+     on the part the voice is talking about. Good for "here is the brochure / the report". -->
+<style>
+#@@-stage{align-items:center;}
+#@@-paper{width:calc(760*var(--u));max-height:calc(var(--h) - var(--safe-top) - var(--safe-bottom) - 220*var(--u));overflow:hidden;
+  border-radius:calc(18*var(--u));box-shadow:0 calc(30*var(--u)) calc(80*var(--u)) rgba(0,0,0,0.45);background:#fff;}
+#@@-page{display:block;width:100%;height:auto;transform-origin:50% 30%;}
+#@@-cap{font-size:calc(46*var(--u));font-weight:700;text-align:center;}
+</style>
+<div id="@@-stage" class="stage">
+  <div id="@@-paper"><img id="@@-page" src="assets/pages/PAGE.png" alt="" /></div>
+  <div id="@@-cap">WHAT THIS PAGE IS</div>
+</div>
+<script>
+  arrive("#@@-paper", 0.0, { y: 90, scale: 0.96 }, "soft");
+  blurIn("#@@-cap", 0.35);
+  // push in on a region (transform-origin above) while the voice talks about it
+  tl.to("#@@-page", { scale: 1.45, duration: Math.max(1.2, SLOT - 1.4), ease: "power1.inOut" }, 0.9);
+  outAll();
+</script>

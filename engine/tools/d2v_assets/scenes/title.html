@@ -1,0 +1,36 @@
+<!-- TITLE / OPENING: kicker, two-line headline, rule, addressee - over an optional photo.
+     No photo? delete the two layers marked PHOTO and the photoIn/photoOut lines. -->
+<style>
+#@@-kicker{font-size:calc(44*var(--u));font-weight:600;color:var(--accent);line-height:1.2;}
+#@@-t1,#@@-t2{font-size:calc(124*var(--u));font-weight:800;line-height:1.04;letter-spacing:-0.01em;}
+#@@-t2{color:var(--accent);}
+#@@-rule{height:calc(3*var(--u));background:color-mix(in srgb,var(--ink) 25%,transparent);transform-origin:var(--start-x) 50%;}
+#@@-to{font-size:calc(40*var(--u));font-weight:500;line-height:1.3;}
+#@@-to b{color:var(--accent);font-weight:700;}
+</style>
+<!-- PHOTO -->
+<div id="@@-ph" class="ph" data-layout-ignore><img id="@@-img" class="ph-img" src="assets/images/PHOTO.jpg" alt="" /></div>
+<!-- PHOTO: the scrim keeps text contrast >= 4.5:1 over any photo -->
+<div id="@@-scrim" class="scrim" data-layout-ignore
+     style="background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 92%,transparent) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 50%,color-mix(in srgb,var(--bg) 94%,transparent) 100%);"></div>
+<div id="@@-stage" class="stage">
+  <div id="@@-kicker">KICKER LINE</div>
+  <div>
+    <div id="@@-t1">HEADLINE ONE</div>
+    <div id="@@-t2">HEADLINE <span class="ltr">2026</span></div>
+  </div>
+  <div id="@@-rule"></div>
+  <div id="@@-to"><b>For</b> NAME · ORGANISATION</div>
+</div>
+<script>
+  // frame 0 is the thumbnail on social players: the headline is already on screen at 0 s and only
+  // settles; the photo, rule and addressee arrive around it
+  photoIn("#@@", 0.0, 0.8, 1.12);
+  tl.fromTo("#@@-t1", { scale: 1.06, y: 24 }, { scale: 1, y: 0, duration: SD.soft, ease: SPRING.soft }, 0.0);
+  tl.fromTo("#@@-t2", { scale: 1.06, y: 24 }, { scale: 1, y: 0, duration: SD.soft, ease: SPRING.soft }, 0.12);
+  blurIn("#@@-kicker", 0.3);
+  tl.fromTo("#@@-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.inOut" }, 0.7);
+  blurIn("#@@-to", 0.9);
+  outAll();
+  photoOut("#@@");
+</script>

@@ -1,0 +1,120 @@
+/* app-tile top-half kit: layers, app-tile grid, title card, header pill, panels, kinetic type.
+   Appended to every scene's CSS by tools/d2v/d2v_build.py when plan.json has "kit".
+   Sizes are px for the 1080x960 top half (measured on refs/ref4_top_example.mp4 at 720 wide, x1.5,
+   then fitted to the 960 height). Colours sampled from the reference: background #0A0A0B, warm white
+   #F2F0E8, red #D44542, pill white #FDFDFD, label grey #8E8E94. */
+.k-root{position:absolute;inset:0;overflow:hidden;font-family:"KLatin","KHeb",system-ui,sans-serif;color:#F2F0E8;
+  --k-white:#F2F0E8;--k-red:#D44542;--k-grey:#8E8E94;--k-bg:#0A0A0B;--k-tile:#141519;--k-gold:#E3B45A;}
+.k-layer{position:absolute;inset:0;overflow:hidden;}
+.k-he{font-family:"KHeb","KLatin",system-ui,sans-serif;}
+.k-lat{font-family:"KLatin","KHeb",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;}
+
+/* ---- the app-tile wall */
+.k-gridlayer{background:radial-gradient(900px 620px at 50% 115%,rgba(40,52,110,0.35),transparent 70%),var(--k-bg);}
+.k-world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform;}
+.k-tile{position:absolute;border-radius:34px;background:linear-gradient(180deg,#17181C,#121316);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.05),0 0 0 1px rgba(255,255,255,0.035);}
+.k-tile-ic{position:absolute;left:50%;top:41%;width:100px;height:100px;transform:translate(-50%,-50%);}
+.k-tile-lb{position:absolute;left:8px;right:8px;top:74%;text-align:center;font-size:25px;line-height:1.1;font-weight:500;
+  color:var(--k-grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.k-tile-sel{position:absolute;inset:0;border-radius:34px;box-shadow:inset 0 0 0 4px #F4F4F2;opacity:0;}
+.k-tile-ck{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:#F4F4F2;opacity:0;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.45);}
+.k-tile-ck svg{width:24px;height:24px;}
+.k-dim{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% 40%,rgba(8,8,12,0.55),rgba(6,6,9,0.86));opacity:0;}
+
+/* icons: an <img>, or a glyph (svg mask) filled with a gradient like the reference's app icons */
+.k-icon{display:block;width:100%;height:100%;object-fit:contain;}
+.k-glyph{width:100%;height:100%;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center;mask-position:center;}
+.k-badge{width:100%;height:100%;border-radius:24%;display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,0.18);}
+.k-badge .k-glyph{width:62%;height:62%;background:#fff;}
+
+/* ---- title card: 01 / icon / name / sub, with a ghost outlined numeral behind */
+.k-title{background:radial-gradient(760px 560px at 50% 45%,#1B1B1F,#0B0B0D 72%);opacity:0;}
+.k-ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-size:760px;line-height:1;font-weight:300;
+  color:transparent;-webkit-text-stroke:2px rgba(255,255,255,0.10);white-space:nowrap;letter-spacing:-0.04em;}
+.k-tnum{position:absolute;left:0;right:0;top:214px;text-align:center;font-size:30px;letter-spacing:0.22em;color:#CFCFD2;font-weight:500;}
+.k-tic{position:absolute;left:50%;top:356px;width:150px;height:150px;margin:-75px 0 0 -75px;}
+.k-tname{position:absolute;left:40px;right:40px;top:470px;text-align:center;font-size:104px;line-height:1.05;font-weight:600;
+  color:var(--k-white);letter-spacing:-0.01em;white-space:nowrap;}
+.k-tsub{position:absolute;left:40px;right:40px;top:604px;text-align:center;font-size:34px;color:var(--k-grey);font-weight:500;}
+
+/* ---- header pill (the title card shrinks into it) */
+.k-hpill{position:absolute;left:50%;top:34px;height:66px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;
+  padding:0 30px 0 16px;border-radius:33px;background:#1F2024;box-shadow:0 0 0 1px rgba(255,255,255,0.07),0 8px 24px rgba(0,0,0,0.35);
+  direction:ltr;white-space:nowrap;opacity:0;z-index:5;}
+.k-hpill .k-hic{width:38px;height:38px;}
+.k-hpill .k-hnum{font-size:26px;color:#9A9AA0;font-weight:500;letter-spacing:0.08em;}
+.k-hpill .k-hname{font-size:30px;color:#F4F4F2;font-weight:600;}
+
+/* ---- panels (one per tool/project) with themed backgrounds and soft glows */
+.k-panel{opacity:0;}
+.k-th-light{background:#FBFBFC;color:#1A1A1C;}
+.k-th-dark{background:radial-gradient(900px 700px at 50% 0%,#1A1B20,#0A0A0B 70%);}
+.k-th-olive{background:radial-gradient(1000px 760px at 50% 10%,#646536,#23290F 78%);}
+.k-th-lavender{background:radial-gradient(1000px 760px at 50% 0%,#E6E2F4,#D1CCE8 70%);color:#1A1A1C;}
+.k-th-beige{background:radial-gradient(1000px 760px at 50% 0%,#CBC9BC,#B4B2A4 70%);color:#1A1A1C;}
+.k-th-whatsapp{background:radial-gradient(1000px 760px at 50% 0%,#1B3A2E,#0B1410 75%);}
+.k-glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:0.55;}
+.k-win{position:absolute;overflow:hidden;border-radius:28px;background:#fff;
+  box-shadow:0 0 0 1px rgba(0,0,0,0.06),0 24px 60px rgba(0,0,0,0.28);}
+.k-win img,.k-win video{display:block;width:100%;}
+.k-win.k-dark{background:#151619;box-shadow:0 0 0 1px rgba(255,255,255,0.08),0 24px 60px rgba(0,0,0,0.5);}
+
+/* ---- kinetic type */
+.k-lines{position:absolute;left:50px;right:50px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;}
+.k-line{font-family:"KHeb","KLatin",system-ui,sans-serif;font-weight:800;text-align:center;line-height:1.02;white-space:nowrap;color:var(--k-white);
+  text-shadow:0 4px 30px rgba(0,0,0,0.55);opacity:0;}
+.k-line.k-red{color:var(--k-red);font-weight:900;}
+.k-big{position:absolute;left:0;right:0;text-align:center;font-family:"KLatin",system-ui,sans-serif;font-weight:600;letter-spacing:0.02em;line-height:1;
+  color:var(--k-white);letter-spacing:-0.03em;direction:ltr;opacity:0;text-shadow:0 6px 40px rgba(0,0,0,0.5);}
+
+/* ---- statement with a strike (</> בלי לכתוב קוד) */
+.k-stmt{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;}
+.k-stmt-ic{position:relative;width:250px;height:180px;}
+.k-stmt-ic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+.k-stmt-tx{font-family:"KHeb",system-ui,sans-serif;font-weight:900;font-size:110px;line-height:1;white-space:nowrap;color:var(--k-white);}
+
+/* ---- phone / screen cards for the 3D sweep */
+.k-stage3d{position:absolute;inset:0;perspective:1600px;perspective-origin:50% 45%;}
+.k-row3d{position:absolute;left:50%;top:50%;transform-style:preserve-3d;}
+.k-card3d{position:absolute;border-radius:36px;overflow:hidden;background:#111;box-shadow:0 30px 80px rgba(0,0,0,0.55),0 0 0 2px rgba(255,255,255,0.08);}
+.k-card3d img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;}
+
+/* ---- comments sheet + notification (CTA) */
+.k-sheet{position:absolute;left:70px;right:70px;bottom:-40px;height:640px;border-radius:44px;background:#1C1C1F;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.06),0 -20px 60px rgba(0,0,0,0.5);}
+.k-sheet-h{position:absolute;left:0;right:0;top:26px;text-align:center;font-size:34px;font-weight:700;color:#F4F4F2;}
+.k-sheet-grab{position:absolute;left:50%;top:12px;width:70px;height:7px;margin-left:-35px;border-radius:4px;background:#4A4A50;}
+.k-crow{position:absolute;left:36px;right:36px;height:84px;display:flex;align-items:center;gap:22px;direction:rtl;}
+.k-cav{width:62px;height:62px;border-radius:50%;flex:none;background:linear-gradient(135deg,#3A3B42,#26272C);}
+.k-cbars{flex:1;display:flex;flex-direction:column;gap:12px;}
+.k-cbar{height:14px;border-radius:7px;background:#34353B;}
+.k-input{position:absolute;left:30px;right:30px;bottom:70px;height:96px;border-radius:48px;background:#2A2B30;display:flex;align-items:center;
+  padding:0 34px;gap:20px;direction:rtl;}
+.k-input-tx{flex:1;font-size:42px;font-weight:600;color:#F4F4F2;white-space:nowrap;overflow:hidden;}
+.k-caret{display:inline-block;width:4px;height:46px;margin-inline-start:4px;vertical-align:middle;background:#5AA0FF;}
+.k-send{width:64px;height:64px;border-radius:50%;background:#3B82F6;display:flex;align-items:center;justify-content:center;opacity:0.35;}
+.k-send svg{width:34px;height:34px;}
+.k-notif{position:absolute;left:60px;right:60px;top:40px;height:150px;border-radius:38px;background:rgba(44,45,50,0.96);
+  box-shadow:0 18px 50px rgba(0,0,0,0.55),0 0 0 1px rgba(255,255,255,0.08);display:flex;align-items:center;gap:26px;padding:0 34px;direction:rtl;opacity:0;}
+.k-notif-ic{width:86px;height:86px;border-radius:22px;overflow:hidden;flex:none;}
+.k-notif-t{font-size:32px;font-weight:700;color:#F4F4F2;}
+.k-notif-b{font-size:30px;color:#C9C9CE;margin-top:6px;}
+.k-pill{display:inline-block;padding:10px 30px 14px;border-radius:22px;background:#FDFDFD;color:var(--k-red);font-family:"KHeb",system-ui,sans-serif;
+  font-weight:900;font-size:58px;line-height:1.1;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,0.25);}
+
+/* ---- document scroll with a gold title highlight */
+.k-doc{position:absolute;left:110px;right:110px;top:0;border-radius:30px;background:#141518;box-shadow:0 0 0 1px rgba(255,255,255,0.06);}
+.k-mark{position:absolute;top:26px;left:34px;font-family:"KLatin",system-ui,sans-serif;font-weight:800;font-size:26px;letter-spacing:0.12em;color:#6B6B72;}
+.k-hl{background:linear-gradient(transparent 12%,rgba(227,180,90,0.92) 12%,rgba(227,180,90,0.92) 92%,transparent 92%);
+  background-repeat:no-repeat;background-size:0% 100%;background-position:100% 0;color:#111;padding:0 10px;}
+.k-th-navy{background:radial-gradient(1000px 760px at 50% 0%,#1C2D5E,#0A1128 75%);}
+/* the reference's pill on dark pictures: near-black with a thin grey rim (refs/ref4 f_32.5) */
+.k-pill.k-pill-dark{background:#0C0C0E;box-shadow:0 0 0 2px #3C3C42,0 8px 30px rgba(0,0,0,0.35);}
+/* a blurred, dimmed card of the previous picture behind a statement (refs/ref4 25.3 s) */
+.k-backcard{position:absolute;left:90px;right:90px;top:120px;bottom:150px;border-radius:40px;overflow:hidden;background:#141416;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.05);}
+.k-backcard img{width:100%;height:100%;object-fit:cover;object-position:top;filter:blur(6px) brightness(0.32) saturate(0.7);transform:scale(1.04);}

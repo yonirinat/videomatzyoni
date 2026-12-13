@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.bak*
+# never commit these: environments, models, your voice, your avatar, your videos
+engine/envs/
+engine/avatar/
+engine/audio/
+engine/inputs/
+engine/work/
+engine/out/
+engine/logs/
+.env
+.env.*

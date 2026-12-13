@@ -1,0 +1,34 @@
+<!-- LIST: heading + items. Each item appears as the voice reaches it (its caption group);
+     items the voice does not mention fall back to a steady STEP stagger. -->
+<style>
+#@@-head{font-size:calc(84*var(--u));font-weight:800;line-height:1.1;}
+#@@-bar{width:calc(96*var(--u));height:calc(9*var(--u));border-radius:calc(5*var(--u));background:var(--accent);transform-origin:var(--start-x) 50%;}
+#@@-list{list-style:none;display:flex;flex-direction:column;gap:calc(30*var(--u));}
+.@@-li{display:flex;gap:calc(24*var(--u));align-items:center;font-size:calc(50*var(--u));font-weight:600;line-height:1.25;
+  background:color-mix(in srgb,var(--surface) 10%,transparent);border-radius:calc(28*var(--u));padding:calc(28*var(--u)) calc(34*var(--u));}
+.@@-n{flex:none;width:calc(64*var(--u));height:calc(64*var(--u));border-radius:50%;background:var(--accent);color:var(--bg);
+  display:flex;align-items:center;justify-content:center;font-size:calc(34*var(--u));font-weight:800;}
+</style>
+<div id="@@-stage" class="stage">
+  <div id="@@-head">LIST HEADING</div>
+  <div id="@@-bar"></div>
+  <ul id="@@-list">
+    <li class="@@-li"><span class="@@-n ltr">1</span><span>First item</span></li>
+    <li class="@@-li"><span class="@@-n ltr">2</span><span>Second item</span></li>
+    <li class="@@-li"><span class="@@-n ltr">3</span><span>Third item</span></li>
+  </ul>
+</div>
+<script>
+  const CLIP_ID = "v05";                      // the clip that reads this list
+  blurIn("#@@-head", 0.0);
+  tl.fromTo("#@@-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.inOut" }, 0.1);
+  let prev = 0.1;
+  qa(".@@-li").forEach((el, k) => {
+    let at;
+    try { at = GROUP(CLIP_ID, k + 1) - 0.1; } catch (e) { at = prev + STEP; }   // group 0 = the intro line
+    at = Math.max(at, prev + STEP);
+    arrive(el, at, { x: FWD * 60 });
+    prev = at;
+  });
+  outAll();
+</script>

@@ -1,0 +1,31 @@
+<!-- TABLE: name / value rows (price list, schedule, specs) wiping in along the reading direction.
+     Keep the pairs exactly as they sit on the same row of the source table. -->
+<style>
+#@@-head{font-size:calc(84*var(--u));font-weight:800;line-height:1.1;}
+/* the rows carry the background, so a half-revealed table never shows an empty box */
+#@@-table{border-radius:calc(36*var(--u));overflow:hidden;}
+.@@-row{display:flex;justify-content:space-between;align-items:center;gap:calc(24*var(--u));min-height:calc(118*var(--u));
+  background:var(--surface);
+  padding:0 calc(48*var(--u));border-bottom:calc(2*var(--u)) solid color-mix(in srgb,var(--ink-on-surface) 12%,transparent);}
+.@@-row:nth-child(odd){background:color-mix(in srgb,var(--ink-on-surface) 4%,var(--surface));}
+.@@-row:last-child{border-bottom:none;}
+.@@-k{font-size:calc(45*var(--u));font-weight:700;color:var(--ink-on-surface);}
+.@@-v{font-size:calc(48*var(--u));font-weight:800;color:var(--accent2);white-space:nowrap;}
+#@@-foot{font-size:calc(40*var(--u));font-weight:500;}
+</style>
+<div id="@@-stage" class="stage">
+  <div id="@@-head">TABLE HEADING</div>
+  <div id="@@-table">
+    <div class="@@-row"><span class="@@-k">Row name</span><span class="@@-v"><span class="ltr num">₪&nbsp;650</span></span></div>
+    <div class="@@-row"><span class="@@-k">Row name</span><span class="@@-v"><span class="ltr num">₪&nbsp;1,600</span></span></div>
+  </div>
+  <div id="@@-foot">Footnote from the source</div>
+</div>
+<script>
+  blurIn("#@@-head", 0.0);
+  // rows wipe in one by one (or sync each to its line: CLIP("v05").start - 0.15)
+  qa(".@@-row").forEach((r, k) =>
+    tl.fromTo(r, { clipPath: WIPE }, { clipPath: SHOW, duration: 0.3, ease: "power3.out" }, 0.4 + k * STEP));
+  blurIn("#@@-foot", 0.4 + qa(".@@-row").length * STEP + 0.2);
+  outAll();
+</script>

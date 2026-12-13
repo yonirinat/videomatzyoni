@@ -1,0 +1,49 @@
+<!-- CARDS: one card per voice clip. Each card lands just before its line is spoken and leaves
+     toward the reading direction when the next one comes; dots show progress.
+     Set CLIPS to the clip ids voiced in this scene, one per card, in order. -->
+<style>
+#@@-head{font-size:calc(46*var(--u));font-weight:700;color:var(--accent);}
+#@@-deck{position:relative;height:calc(560*var(--u));}
+.@@-card{position:absolute;inset:0;background:var(--surface);color:var(--ink-on-surface);border-radius:calc(40*var(--u));
+  padding:calc(60*var(--u)) calc(56*var(--u));opacity:0;display:flex;flex-direction:column;justify-content:center;}
+.@@-ic{width:calc(140*var(--u));height:calc(140*var(--u));border-radius:50%;background:var(--bg);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;}
+.@@-title{margin-top:calc(44*var(--u));font-size:calc(68*var(--u));font-weight:800;line-height:1.12;}
+.@@-line{margin-top:calc(18*var(--u));font-size:calc(42*var(--u));line-height:1.35;opacity:0.85;}
+#@@-dots{display:flex;justify-content:center;gap:calc(26*var(--u));}
+.@@-dot{width:calc(22*var(--u));height:calc(22*var(--u));border-radius:50%;background:var(--accent);opacity:0.3;}
+</style>
+<div id="@@-stage" class="stage">
+  <div id="@@-head">SECTION HEADING</div>
+  <div id="@@-deck">
+    <div class="@@-card" id="@@-c1">
+      <div class="@@-ic"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <div class="@@-title">CARD ONE TITLE</div>
+      <div class="@@-line">One supporting line from the source</div>
+    </div>
+    <div class="@@-card" id="@@-c2">
+      <div class="@@-ic"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+      <div class="@@-title">CARD TWO TITLE</div>
+      <div class="@@-line">One supporting line from the source</div>
+    </div>
+  </div>
+  <div id="@@-dots"><div class="@@-dot"></div><div class="@@-dot"></div></div>
+</div>
+<script>
+  const CLIPS = ["v02", "v03"];               // one clip per card, in order
+  const dots = qa(".@@-dot");
+  blurIn("#@@-head", 0.0);
+  tl.fromTo("#@@-dots", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.1);
+  CLIPS.forEach((cid, k) => {
+    const card = "#@@-c" + (k + 1), at = Math.max(0.05, CLIP(cid).start - 0.15);
+    arrive(card, at, { x: FWD * 170 });       // enters from the reading direction
+    tl.fromTo(card + " .@@-ic", { scale: 0.55 }, { scale: 1, duration: SD.pop, ease: SPRING.pop }, at + 0.08);
+    tl.fromTo(dots[k], { opacity: 0.3 }, { opacity: 1, duration: 0.2 }, at);
+    if (k < CLIPS.length - 1) {
+      const next = Math.max(0.05, CLIP(CLIPS[k + 1]).start - 0.15) - 0.27;   // gone before the next one lands
+      tl.to(card, { opacity: 0, x: -FWD * 190, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, next);
+      tl.to(dots[k], { opacity: 0.3, duration: 0.2 }, next);
+    }
+  });
+  outAll();
+</script>
