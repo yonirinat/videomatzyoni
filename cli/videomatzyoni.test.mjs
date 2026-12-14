@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { parseArgs, localRef, hfCode, enginePath } from './videomatzyoni.mjs';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { parseArgs, localRef, hfCode, enginePath, SKILLS } from './videomatzyoni.mjs';
 
 test('parseArgs: positionals, flags and values', () => {
   const a = parseArgs(['install', '--engine', 'D:\\eng', '--dry-run', '--only', 'skill,tools', 'x']);
@@ -29,4 +31,15 @@ test('hfCode: files into a folder, a whole repo into a folder, a whole repo into
   assert.match(hfCode('Org/Repo', null, 'C:\\eng\\ckpt'), /snapshot_download as d\nprint\(d\("Org\/Repo", local_dir="C:/);
   assert.match(hfCode('Org/Repo', null, null), /local_dir=None\)\)$/);
   assert.match(hfCode('Org/Repo', ['a.onnx'], null), /local_dir=None/);
+});
+
+test('skills: every skill the installer copies is in the package, with its name in the front matter', () => {
+  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'skill');
+  assert.deepEqual(SKILLS.map((s) => s.name), ['doc-to-video-comp', 'humanizer']);
+  for (const s of SKILLS) {
+    const text = fs.readFileSync(path.join(root, s.name, 'SKILL.md'), 'utf8');
+    assert.match(text, new RegExp('^---\\r?\\nname: ' + s.name + '\\r?\\n'));
+  }
+  // a third-party skill keeps its own licence text next to it
+  assert.match(fs.readFileSync(path.join(root, 'humanizer', 'LICENSE'), 'utf8'), /MIT License/);
 });

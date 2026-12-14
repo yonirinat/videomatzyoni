@@ -12,7 +12,7 @@ two questions to the user (web content to capture? avatar at the bottom?)  → i
 documents / URLs / posts
   → web references (refs/REFS.md)
   → screenshots, always in mobile view (media/web)
-  → script (vo_script.json)
+  → script (vo_script.json), edited with the humanizer skill
   → niqqud + pronunciation gate (PRONUNCIATION.md, approved)
   → cloned voice (the clock)
   → avatar yes: kit scenes (top 1080x960) + JoyVASA avatar with a LatentSync mouth (bottom)
@@ -216,6 +216,11 @@ Never sign in for the user or type a password. If a page needs a login and the u
   - English product names written as they are said in Hebrew (וואטסאפ, מאנדיי).
   - `|` marks a caption line break.
 - **`screen_text`** is what the graphics show (digits and Latin are fine there).
+- **Edit the script with the `humanizer` skill before step 5.** It is installed next to this skill (`~/.claude/skills/humanizer`, a copy of Siqi Chen's Humanizer). Tell it who is speaking to whom, and give it the draft.
+  - It looks for the marks of machine writing: a denial set up only to be corrected, a run-up before the point, a one-line moral after an example, a list padded to three, sales words. It keeps the facts, the numbers and the call to action.
+  - Humanizer is written for English prose. For a script in another language, go through its pattern list yourself and rewrite in that language.
+  - The hook, the numbered items and the CTA are choices of this format. Keep them.
+  - After the edit, check the `caption` rules above again: the voice reads exactly what is written there.
 - **Plan:** `plan.scenes` lists the clips per scene. `plan.kit.tiles` holds the wall: about 20 tiles, with the items' real icons among them. See `references/scenes.md`.
 
 ### 5. Niqqud and pronunciation gate (Hebrew narration; before any TTS)
@@ -350,5 +355,7 @@ Send the video with SendUserFile (if it isn't available, give the absolute path 
 - `references/scenes.md`: kit API, scene recipes, how screenshots become a segment, timing rules.
 - `references/qa.md`: every gate with its threshold, how it is measured and what to do when it fails.
 - `references/motion-libs.md`: opt-in GSAP plugins and three.js layers (`plan.libs`, `THREE_LAYER`), generated backdrops with cut-out layers, full-screen reels without an avatar; measured facts and traps.
+
+Companion skill: `humanizer` (`~/.claude/skills/humanizer`), used in step 4 to edit the script. It is Siqi Chen's Humanizer (MIT, https://github.com/blader/humanizer), installed by the same installer.
 
 Engine tools this skill relies on (in `ENGINE/tools`): `new_project.py`, `chrome_shots.py`, `webshot.py`, `window_grab.ps1`, `logos.py`, `images.py`, `pron_check.py`, `nikud.py`, `run.py`, `music.py`, `lipsync.py`, `sync_metric.py`, `compose.py`, `qa_contact.py`, `d2v/`.

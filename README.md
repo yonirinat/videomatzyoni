@@ -15,7 +15,7 @@ two questions to the user (web content to capture? avatar at the bottom?)
 documents / URLs / posts
   → web references
   → screenshots, always in mobile view
-  → script
+  → script, edited with the humanizer skill so it does not read like machine text
   → pronunciation gate, approved before any text reaches the voice model
   → cloned voice (the voice sets the timing of everything else)
   → avatar yes: graphics on top (1080x960) + talking avatar below
@@ -39,6 +39,7 @@ The skill measures instead of guessing: loudness, word error rate of every voice
 | Path | What |
 |---|---|
 | `skill/doc-to-video-comp/` | `SKILL.md` and its `references/`: the workflow, the capture recipes, the voice rules (Hebrew), the scene kit, the QA gates |
+| `skill/humanizer/` | A copy of Siqi Chen's [Humanizer](https://github.com/blader/humanizer) skill (MIT, unchanged). The workflow edits every script with it before any text is voiced |
 | `engine/tools/` | The tools the skill runs: project setup, mobile screenshots, niqqud check, voice takes, avatar, lip sync, music, compose, QA |
 | `engine/tools/d2v/` | The document-to-video engine the composite builds on |
 | `engine/tools/d2v_assets/` | Fonts, icons, the scene kit, scene templates and sound effects |
@@ -99,7 +100,7 @@ npx github:yonirinat/videomatzyoni install
 
 | Step | What it does |
 |---|---|
-| `skill` | Copies the skill into `~/.claude/skills/doc-to-video-comp` and writes your engine path into it |
+| `skill` | Copies two skills into `~/.claude/skills/`: `doc-to-video-comp`, with your engine path written into it, and `humanizer` |
 | `tools` | Copies the tools into the engine folder (default `~/videomatzyoni-engine`, or `--engine <dir>`) |
 | `upstreams` | Clones JoyVASA, LatentSync, syncnet_python and ACE-Step 1.5 at the commits the author runs, and applies one small patch |
 | `envs` | Builds eleven Python environments from the recorded package lists |
@@ -110,7 +111,7 @@ npx github:yonirinat/videomatzyoni install
 - Extras: `--with sadtalker`, `--with ditto`, `--with latentsync16`, `--with avatar-local`.
 - The Chatterbox voice model is downloaded the first time a voice is generated.
 
-What has been checked so far, on the author's machine: `doctor`, the dry run, the `skill` and `tools` steps, two of the environments built from their lists and compared package by package, two model downloads, and both avatar providers. A full install from nothing has not been run yet.
+What has been checked so far, on the author's machine: `doctor`, the dry run, the `skill` and `tools` steps (the `skill` step again after `humanizer` was added, into an empty folder), two of the environments built from their lists and compared package by package, two model downloads, and both avatar providers. A full install from nothing has not been run yet.
 
 ## Your avatar from a photo
 
@@ -140,6 +141,7 @@ Both providers were run once on the author's machine. Compare every take with th
 ## Licence
 
 - Code and skill text: MIT, see `LICENSE`.
+- `skill/humanizer/`: Humanizer by Siqi Chen, MIT. It is an unchanged copy; the source commit is recorded in `skill/humanizer/UPSTREAM.md`, and its licence text is in `skill/humanizer/LICENSE`.
 - Fonts: SIL Open Font License 1.1. The licence texts and the sources are in `engine/tools/d2v_assets/fonts/`.
 - Icons: Material Symbols, Apache-2.0.
 - Sound effects: 35 are synthesized by `engine/tools/sfx_build.py`, the author's own work. 20 come from Kenney and OpenGameArt under CC0 1.0. The source of every file is listed in `engine/tools/d2v_assets/sfx/sfx.json`.

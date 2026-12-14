@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// videomatzyoni: installs the doc-to-video-comp skill and its engine, and makes an avatar from a photo.
+// videomatzyoni: installs the doc-to-video-comp skill, the humanizer skill it edits scripts with, and the engine;
+// it also makes an avatar from a photo.
 // No dependencies. Windows only (the engine tools call envs/<name>/Scripts/python.exe).
 //
 //   videomatzyoni doctor   [--engine <dir>]
@@ -94,8 +95,10 @@ function doctor(args) {
   try { const s = fs.statfsSync(fs.existsSync(engine) ? engine : path.dirname(engine)); free = Math.round((s.bavail * s.bsize) / 1073741824); } catch { /* older Node */ }
   if (free !== null) add('Disk', free >= 90, free + ' GB free where the engine goes', 'a full install took about 80 GB on the author\'s machine');
   add('Engine folder', true, fs.existsSync(path.join(engine, 'tools')) ? engine + ' (tools present)' : engine + ' (not installed yet)', '');
-  const skill = path.join(skillsDir(args), 'doc-to-video-comp', 'SKILL.md');
-  add('Skill', true, fs.existsSync(skill) ? 'installed: ' + skill : 'not installed yet', '');
+  for (const sk of SKILLS) {
+    const skill = path.join(skillsDir(args), sk.name, 'SKILL.md');
+    add('Skill ' + sk.name, true, fs.existsSync(skill) ? 'installed: ' + skill : 'not installed yet', '');
+  }
   add('Gemini key (optional)', true, geminiKeySet() ? 'set' : 'not set: only the Gemini options need it', '');
   if (fs.existsSync(path.join(engine, 'envs'))) {
     const want = Object.keys(facts().envs);
@@ -110,25 +113,31 @@ function doctor(args) {
 }
 
 // ---------- install ----------
+// The skills this package installs. `engine: true` means the skill text holds the engine-path placeholder.
+export const SKILLS = [{ name: 'doc-to-video-comp', engine: true }, { name: 'humanizer', engine: false }];
+
 function stepSkill(ctx) {
-  const src = path.join(PKG, 'skill', 'doc-to-video-comp');
-  const dst = path.join(ctx.skills, 'doc-to-video-comp');
-  if (fs.existsSync(dst) && !ctx.force) { log(`   skill already exists at ${dst}: left as it is (use --force to replace it)`); return; }
-  copyDir(src, dst, ctx.dry);
-  if (ctx.dry) return;
-  const stack = [dst];
-  while (stack.length) {
-    const d = stack.pop();
-    for (const n of fs.readdirSync(d)) {
-      const p = path.join(d, n);
-      if (fs.statSync(p).isDirectory()) stack.push(p);
-      else if (n.endsWith('.md')) {
-        const t = fs.readFileSync(p, 'utf8');
-        if (t.includes(PLACEHOLDER)) fs.writeFileSync(p, t.split(PLACEHOLDER).join(ctx.engine));
+  for (const sk of SKILLS) {
+    const src = path.join(PKG, 'skill', sk.name);
+    const dst = path.join(ctx.skills, sk.name);
+    if (fs.existsSync(dst) && !ctx.force) { log(`   ${sk.name} already exists at ${dst}: left as it is (use --force to replace it)`); continue; }
+    copyDir(src, dst, ctx.dry);
+    if (ctx.dry) continue;
+    if (!sk.engine) { log(`   ${sk.name} installed at ${dst}`); continue; }
+    const stack = [dst];
+    while (stack.length) {
+      const d = stack.pop();
+      for (const n of fs.readdirSync(d)) {
+        const p = path.join(d, n);
+        if (fs.statSync(p).isDirectory()) stack.push(p);
+        else if (n.endsWith('.md')) {
+          const t = fs.readFileSync(p, 'utf8');
+          if (t.includes(PLACEHOLDER)) fs.writeFileSync(p, t.split(PLACEHOLDER).join(ctx.engine));
+        }
       }
     }
+    log(`   ${sk.name} installed at ${dst}, pointing to ${ctx.engine}`);
   }
-  log(`   skill installed at ${dst}, pointing to ${ctx.engine}`);
 }
 
 function stepTools(ctx) {
@@ -274,7 +283,7 @@ function main() {
   else if (cmd === 'avatar') avatar(args);
   else if (cmd === 'where') log(`engine: ${enginePath(args)}\nskill:  ${path.join(skillsDir(args), 'doc-to-video-comp')}\npackage: ${PKG}`);
   else {
-    log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 12).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+    log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 13).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
     process.exit(cmd ? 1 : 0);
   }
 }
