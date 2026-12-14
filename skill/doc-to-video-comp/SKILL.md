@@ -1,6 +1,6 @@
 ---
 name: doc-to-video-comp
-description: Make a Hebrew vertical reel (1080x1920) in an app-tile motion-graphics style from a document, price quote, website, web app, article or social post: animated graphics built from real mobile-view screenshots, with the user's talking cartoon avatar (cloned voice, pill captions) in the bottom half or full screen without it, all on free local tools. Every session starts by asking the user which web content to capture (always in mobile view) and whether to add the avatar at the bottom. It gathers web references first, captures screens in the user's own Chrome, and checks Hebrew niqqud and pronunciation before any text reaches the voice model. Use it whenever the user wants a reel, short or promo with the avatar or "talking character", or a video about their projects, sites, quotes or posts, e.g. "doc to video comp", "סרטון עם האווטאר", "רילס על הפרויקטים שלי", "תצלם את האתר ותעשה ממנו סרטון", "סרטון על הפוסט הזה", even if no format is named. Prefer it over plain doc-to-video whenever the avatar, live-site screenshots or this local pipeline is involved.
+description: Make a vertical reel (1080x1920) in an app-tile motion-graphics style from a document, price quote, website, web app, article or social post: animated graphics built from real mobile-view screenshots, with the user's talking cartoon avatar (cloned voice, pill captions) in the bottom half or full screen without it, all on free local tools. Every session starts by asking the user which web content to capture (always in mobile view) and whether to add the avatar at the bottom. It gathers web references first, captures screens in the user's own Chrome, and checks the pronunciation before any text reaches the voice model. The narration in this release is Hebrew (see "Languages"); the user is addressed in their own language. Use it whenever the user wants a reel, short or promo with the avatar or "talking character", or a video about their projects, sites, quotes or posts, e.g. "doc to video comp", "make a reel about my projects", "capture my site and make a video of it", "a video about this post", "סרטון עם האווטאר", "רילס על הפרויקטים שלי", "תצלם את האתר ותעשה ממנו סרטון", "סרטון על הפוסט הזה", even if no format is named. Prefer it over plain doc-to-video whenever the avatar, live-site screenshots or this local pipeline is involved.
 ---
 
 # Doc → Video, composite
@@ -28,17 +28,31 @@ Everything runs in the **engine**: `C:\path\to\engine` (call it ENGINE).
 - `ENGINE/work/ref_avatar` is the reference production. Its scenes, plan and measurements are the house style. Read from it and copy out of it, but don't edit it for a new video.
 - `ENGINE/work/ref_full` is the reference for the full-screen version without an avatar: phone screenshots inside the scenes, `local/compose_full.py`. Read it and copy from it, the same way.
 
+## Languages
+
+- **Talk to the user in their language.** The questions, the report and every message are in the language the user writes in. The Hebrew wording in this file is the original; say the same thing in the user's language.
+- **The narration in this release is Hebrew.** These parts are Hebrew-specific today:
+  - `new_project.py` writes `"lang": "he", "dir": "rtl"` and Hebrew caption fonts into the plan;
+  - the pronunciation gate vocalizes Hebrew (`nikud.py`, `pron_check.py`, `references/hebrew-voice.md`);
+  - `tts_takes.py` calls the voice model with `language_id="he"`;
+  - `asr_words.py` checks the takes with a Hebrew Whisper model, and `vo_select.py` compares Hebrew words;
+  - `compose.py` writes the credits card in Hebrew.
+- **Everything else is language-independent:** web references, mobile screenshots, the scene kit, the avatar, the lip sync, the music, the mix and the QA numbers. The voice model, Chatterbox Multilingual, speaks 23 languages.
+- **If the user wants the narration in another language,** say plainly that the voice steps are not adapted to it yet, and name the places above. Don't run the Hebrew gate on text in another language, and don't promise a result that hasn't been measured. Adapting them is a change to the engine's tools; agree on it with the user first.
+
 ## Every session starts with two questions
 
 The user asked for this: at the start of **every** session that uses this skill, before step 0, ask the two questions below. Ask even when the brief seems to answer them. Never decide either one yourself. Nothing else starts until both are answered: no project, no capture, no script.
 
-Ask them together, in one `AskUserQuestion` call with two questions, in Hebrew:
+Ask them together, in one `AskUserQuestion` call with two questions, in the user's language. The Hebrew wording is the original; the English is given next to it:
 
 1. **"מאיזה תוכן ברשת להוציא צילומי מסך? הצילום תמיד בתצוגת מובייל."** (header: "צילומים")
+   - In English: "Which web content should the screenshots come from? Shots are always in mobile view." (header: "Screenshots"). The options: "The site and the bot from the brief: <names>", "No web screenshots", "I'll send links now".
    - Options built from the brief: what it already names as the first option, for example "האתר והבוט מהבריף: <names>". Then "בלי צילומי רשת". The dialog adds "Other", where the user types URLs.
    - When the brief names nothing, the options are "אשלח קישורים עכשיו" and "בלי צילומי רשת". After "אשלח קישורים עכשיו", wait for the message with the links.
    - Every item must end up as an exact URL, post, app or bot name. A vague answer ("האתר שלי") gets one follow-up question in chat.
 2. **"להוסיף את האוואטאר שלך בחצי התחתון?"** (header: "אוואטאר")
+   - In English: "Add your avatar in the bottom half?" (header: "Avatar"). The options: "Yes, avatar at the bottom" and "No, full screen without the avatar".
    - "כן, אוואטאר למטה": the composite. Graphics in the top 1080x960, the talking avatar below.
    - "לא, מסך מלא בלי אוואטאר": graphics over the whole 1080x1920. Reference: `work/ref_full`.
 
@@ -191,20 +205,20 @@ Never sign in for the user or type a password. If a page needs a login and the u
   - **items one by one** ("אחת: … שתיים: …");
   - **statement:** what makes it special;
   - **"ויש עוד"**;
-  - **CTA:** "כתבו לי X בתגובות".
+  - **CTA:** "כתבו לי X בתגובות" ("write X in the comments").
 - **One clip per sentence:** `{id, scene, screen_text, caption, caption_emphasis}`.
   - `scene` must equal an `id` in `plan.scenes`.
   - `caption_emphasis` is a list of exact phrases from the caption, shown in the accent colour. A phrase that isn't found only warns.
   - Don't put private details from the source (`source/text.txt`, `facts.md`) into `caption` or `screen_text` unless the user agreed.
 - **`caption`** holds the exact spoken words:
-  - Hebrew letters only.
+  - Hebrew letters only (the narration is Hebrew, see "Languages").
   - Numbers as words.
   - English product names written as they are said in Hebrew (וואטסאפ, מאנדיי).
   - `|` marks a caption line break.
 - **`screen_text`** is what the graphics show (digits and Latin are fine there).
 - **Plan:** `plan.scenes` lists the clips per scene. `plan.kit.tiles` holds the wall: about 20 tiles, with the items' real icons among them. See `references/scenes.md`.
 
-### 5. Niqqud and pronunciation gate (before any TTS)
+### 5. Niqqud and pronunciation gate (Hebrew narration; before any TTS)
 
 ```
 python -I tools/run.py pron work/<slug>          # Phonikud + lexicon → vo_script tts → PRONUNCIATION.md
@@ -291,7 +305,7 @@ envs/matte/Scripts/python.exe -I tools/qa_contact.py work/<slug>          # capt
   - captions lead the voice by +0.08 to +0.11 s;
   - lowest caption contrast 14.2:1.
 
-### 10. Report back (in Hebrew)
+### 10. Report back (in the user's language)
 
 Send the video with SendUserFile (if it isn't available, give the absolute path of `out/video.mp4`), plus a side-by-side or a frame sheet when it helps. Say:
 - What is in the video, and which real screens were captured, from where (all in mobile view), and whether it has the avatar, as the user chose.

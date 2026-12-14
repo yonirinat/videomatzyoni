@@ -1,12 +1,8 @@
 # videomatzyoni
 
-<div dir="rtl">
+**Vertical reels from a document or a site, with your own talking avatar, on free tools that run on your machine.**
 
-**רילס אנכי בעברית, ממסמך או מאתר, עם כלים חינמיים שרצים על המחשב שלך.**
-
-סקיל ל-Claude Code שמקבל מסמך, הצעת מחיר, אתר, אפליקציה או פוסט, ומפיק ממנו רילס 1080x1920: גרפיקה מונפשת שבנויה מצילומי מסך אמיתיים בתצוגת מובייל, קריינות בקול שלך, כתוביות ומוזיקה. אם רוצים, גם אוואטאר מדבר בחצי התחתון.
-
-</div>
+A Claude Code skill that takes a document, a price quote, a website, a web app or a social post and turns it into a 1080x1920 reel: animated graphics built from real mobile-view screenshots, narration in your own cloned voice, captions and music, and, if you want it, a talking cartoon avatar of you in the bottom half.
 
 > **Status:** an as-is release of the author's working setup. The skill, the tools and an installer are here. The installer downloads the models and builds the Python environments on your machine. It has been run in parts on the author's machine and **not yet from start to finish on a clean machine**, so expect rough edges. Read "What is not in this repo" before you start.
 
@@ -20,7 +16,7 @@ documents / URLs / posts
   → web references
   → screenshots, always in mobile view
   → script
-  → niqqud + pronunciation gate, approved before any text reaches the voice model
+  → pronunciation gate, approved before any text reaches the voice model
   → cloned voice (the voice sets the timing of everything else)
   → avatar yes: graphics on top (1080x960) + talking avatar below
     avatar no:  full-screen graphics (1080x1920)
@@ -31,11 +27,18 @@ documents / URLs / posts
 
 The skill measures instead of guessing: loudness, word error rate of every voice clip, lip-sync score, caption timing and caption contrast are reported as numbers.
 
+## Languages
+
+- **Claude talks to you in your language.** The questions, the approvals and the report follow the language you write in.
+- **The narration in this release is Hebrew.** That is where the author uses it, and the voice steps are tuned and measured for it: a vowel-marking (niqqud) gate, a Hebrew speech check, Hebrew caption fonts, right-to-left layout.
+- **Everything else does not depend on the language:** web references, mobile screenshots, the animated scenes, the avatar, the lip sync, the music, the mix, the QA numbers, the installer and the avatar-from-a-photo tool.
+- **Another narration language** needs changes in these tools: `new_project.py` (language, direction, fonts), `nikud.py` and `pron_check.py` (the gate), `tts_takes.py` (the language sent to the voice model), `asr_words.py` and `vo_select.py` (the speech check), and `compose.py` (the credits text). The voice model itself, Chatterbox Multilingual, speaks 23 languages: ar, da, de, el, en, es, fi, fr, he, hi, it, ja, ko, ms, nl, no, pl, pt, ru, sv, sw, tr, zh. None of them except Hebrew has been run through this pipeline yet.
+
 ## What is in this repo
 
 | Path | What |
 |---|---|
-| `skill/doc-to-video-comp/` | `SKILL.md` and its `references/`: the workflow, the capture recipes, the Hebrew voice rules, the scene kit, the QA gates |
+| `skill/doc-to-video-comp/` | `SKILL.md` and its `references/`: the workflow, the capture recipes, the voice rules (Hebrew), the scene kit, the QA gates |
 | `engine/tools/` | The tools the skill runs: project setup, mobile screenshots, niqqud check, voice takes, avatar, lip sync, music, compose, QA |
 | `engine/tools/d2v/` | The document-to-video engine the composite builds on |
 | `engine/tools/d2v_assets/` | Fonts, icons, the scene kit, scene templates and sound effects |
@@ -67,8 +70,8 @@ The skill measures instead of guessing: loudness, word error rate of every voice
 | Music bed | [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) |
 | Alternative avatar back end | [SadTalker](https://github.com/OpenTalker/SadTalker) |
 | Voice | Chatterbox Multilingual |
-| Hebrew niqqud | Phonikud |
-| Speech check | faster-whisper |
+| Hebrew vowel marking (niqqud) | Phonikud |
+| Speech check | faster-whisper (a Hebrew model in this release) |
 | Graphics render | HyperFrames, with GSAP and optional three.js layers |
 
 Check each project's licence yourself before any commercial use. One known limit: InsightFace, which JoyVASA and LatentSync use for face detection, is licensed for non-commercial use only.
@@ -131,7 +134,7 @@ Both providers were run once on the author's machine. Compare every take with th
 
 - Screenshots are your data. It crops headers that show a name or an e-mail, pixelates third parties, and does not capture pages that list other people's data unless that data is redacted.
 - It never signs in for you, never types a password, and never clicks anything that sends, posts, deletes, buys or changes settings.
-- The vocalized Hebrew text is read and approved before the voice model sees it.
+- The text is read and approved, with its vowel marks, before the voice model sees it.
 - It never deletes a model, an environment or your files without asking.
 
 ## Licence
